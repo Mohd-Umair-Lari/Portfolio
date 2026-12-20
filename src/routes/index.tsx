@@ -331,6 +331,42 @@ function Skills() {
     { title: "Tools", items: ["Jupyter", "MATLAB", "Apache Kafka", "Bootstrap", "Conda", "Vertex AI Workbench"] },
   ];
 
+  const iconFor = (item: string) => {
+    const key = item.toLowerCase();
+    const icons: Record<string, string> = {
+      python: "python",
+      java: "openjdk",
+      sql: "mysql",
+      bash: "gnubash",
+      "html / css / js": "html5",
+      typescript: "typescript",
+      "scikit-learn": "scikitlearn",
+      tensorflow: "tensorflow",
+      pytorch: "pytorch",
+      "langchain": "langchain",
+      "hugging face": "huggingface",
+      "neo4j / vectordb": "neo4j",
+      "vertex ai": "googlecloud",
+      "bigquery / bigquery ml": "googlebigquery",
+      "cloud run": "googlecloud",
+      "cloud functions": "googlecloud",
+      "fastapi · flask": "fastapi",
+      "mern full-stack": "react",
+      "mongodb · mysql": "mongodb",
+      docker: "docker",
+      "git & github": "github",
+      "playwright & crawling": "playwright",
+      kafka: "apachekafka",
+      postgresql: "postgresql",
+      jupyter: "jupyter",
+      matlab: "matlab",
+      "apache kafka": "apachekafka",
+      bootstrap: "bootstrap",
+      conda: "anaconda",
+    };
+    return icons[key] ? `https://cdn.simpleicons.org/${icons[key]}` : undefined;
+  };
+
   return (
     <Section id="skills" eyebrow="02 — Toolkit" title="Stack & specialisms.">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -341,6 +377,15 @@ function Skills() {
               <ul className="flex flex-wrap gap-2">
                 {g.items.map((it) => (
                   <li key={it} className="chip group-hover:text-foreground">
+                    {iconFor(it) && (
+                      <img
+                        src={iconFor(it)}
+                        alt=""
+                        aria-hidden="true"
+                        className="mr-1.5 h-4 w-4 object-contain"
+                        loading="lazy"
+                      />
+                    )}
                     {it}
                   </li>
                 ))}
