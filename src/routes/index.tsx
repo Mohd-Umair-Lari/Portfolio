@@ -406,7 +406,7 @@ function Experience() {
       <ol>
         <ExperienceItem
           when="Mar 2026"
-          role="AI/ML Engineer"
+          role="CTO - Founder"
           org="OfferBridges · Startup"
           bullets={[
             "Engineered an automated credit-card marketplace that calculates the best e-commerce savings and matches offers to cardholders in real time.",
