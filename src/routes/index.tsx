@@ -13,6 +13,11 @@ const GITHUB_URL = "https://github.com/Mohd-Umair-Lari";
 const LINKEDIN_URL = "https://www.linkedin.com/in/mohd-umair-lari-872594288/";
 const FINPASS_URL = "https://github.com/Mohd-Umair-Lari/AI-Driven-Invest-planner";
 const OFFERBRIDGES_URL = "https://github.com/Mohd-Umair-Lari/Offer-Bridge";
+const OFFERBRIDGES_LIVE_URL = "https://offer-bridge.vercel.app/";
+const VAPT_URL = "https://github.com/Mohd-Umair-Lari/VAPT-MCP.git";
+const SPATIAL_AI_URL = "https://github.com/Mohd-Umair-Lari/Aventix_soln";
+const RESEARCH_FOLDER_URL =
+  "https://drive.google.com/drive/folders/1_MQZPCji5dUS_6XLYQ2ngoMO1x1JmmLn?usp=sharing";
 const SCHOLAR_URL =
   "https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=zTbVLvcAAAAJ";
 const EMAIL = "umairlari0786@gmail.com";
@@ -33,7 +38,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "FinPass · Serverless AI on GCP · IEEE & Springer publications. Portfolio of Mohd Umair Lari.",
+          "AI/ML engineer building agentic systems, full-stack products, and research-led data solutions. Portfolio of Mohd Umair Lari.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -297,10 +302,10 @@ function Row({ k, v }: { k: string; v: string }) {
 
 function Skills() {
   const groups: { title: string; items: string[] }[] = [
-    { title: "Languages", items: ["Python", "Java", "SQL", "Bash", "HTML / CSS / JS"] },
+    { title: "Languages", items: ["Python", "Java", "SQL", "Bash", "HTML / CSS / JS", "TypeScript"] },
     {
       title: "AI / ML",
-      items: ["scikit-learn", "TensorFlow", "LangChain", "RAG Pipelines", "Agentic AI", "OpenCV"],
+      items: ["scikit-learn", "TensorFlow", "PyTorch", "NLP", "LangChain", "LangAlchemy", "RAG", "GenAI / LLMOps", "Hugging Face", "Neo4j / VectorDB"],
     },
     {
       title: "Google Cloud",
@@ -309,7 +314,6 @@ function Skills() {
         "BigQuery / BigQuery ML",
         "Cloud Run",
         "Cloud Functions",
-        "VM Mapping",
         "CI/CD",
       ],
     },
@@ -323,10 +327,13 @@ function Skills() {
         "Docker",
         "Git & GitHub",
         "Playwright & Crawling",
+        "Kafka",
+        "PostgreSQL",
+        "System Design",
       ],
     },
     { title: "Concepts", items: ["SDLC", "OOP", "DSA", "DBMS", "Unit Testing", "Version Control"] },
-    { title: "Tools", items: ["Jupyter", "MATLAB", "Apache", "Bootstrap"] },
+    { title: "Tools", items: ["Jupyter", "MATLAB", "Apache Kafka", "Bootstrap", "Conda", "Vertex AI Workbench"] },
   ];
 
   return (
@@ -358,7 +365,19 @@ function Experience() {
     <Section id="experience" eyebrow="03 — Experience" title="Where I've worked.">
       <ol>
         <ExperienceItem
-          when="Apr 2024 — Jun 2024"
+          when="Mar 2026"
+          role="AI/ML Engineer"
+          org="OfferBridges · Startup"
+          bullets={[
+            "Engineered an automated credit-card marketplace that calculates the best e-commerce savings and matches offers to cardholders in real time.",
+            "Refactored the platform into an e-commerce offer-intelligence pipeline using Playwright/fetch extraction and AI-assisted discount evaluation across Amazon, Flipkart, and Myntra.",
+            "Combined React 19, Next.js, Node.js, MongoDB, and JWT/OAuth to support a robust 10,000+ request workflow.",
+          ]}
+          tags={["React 19", "Next.js", "Node.js", "MongoDB", "Playwright", "AI evaluation"]}
+          note="Live app available"
+        />
+        <ExperienceItem
+          when="Apr 2024 — Jun 2026"
           role="Data Analyst Intern"
           org="Ozibook Fintech · Bengaluru"
           bullets={[
@@ -427,7 +446,16 @@ function ExperienceItem({
 /* ---------------- Projects ---------------- */
 
 function Projects() {
-  const projects = [
+  const projects: {
+    n: string;
+    title: string;
+    tagline: string;
+    body: string[];
+    stack: string[];
+    href: string;
+    secondaryHref?: string;
+    secondaryLabel?: string;
+  }[] = [
     {
       n: "01",
       title: "FinPass",
@@ -451,6 +479,30 @@ function Projects() {
       ],
       stack: ["React", "Node.js + Next.js", "MongoDB", "JWT/OAuth", "Playwright"],
       href: OFFERBRIDGES_URL,
+      secondaryHref: OFFERBRIDGES_LIVE_URL,
+      secondaryLabel: "Live app",
+    },
+    {
+      n: "03",
+      title: "Autonomous AI Security Assessment Agent",
+      tagline: "Agentic, guardrailed VAPT orchestration for approved targets.",
+      body: [
+        "Built an MCP-based AI agent that performs generic security assessments against target URL systems and produces findings with potential remediation guidance.",
+        "Implemented agentic orchestration, dataclass-driven state, LLM reasoning, scheduler/cron execution, and an HTTP client with FastMCP guardrails.",
+      ],
+      stack: ["Python", "MCP", "FastMCP", "LLMs", "Guardrails", "Shell"],
+      href: VAPT_URL,
+    },
+    {
+      n: "04",
+      title: "3D-Spatial AI Reasoning Model",
+      tagline: "Grounded analytics for 3D point-cloud measurements.",
+      body: [
+        "Built a 3D point-cloud pipeline for optical scans of 2,304 well plates, isolating per-well clouds, fusing dual-sensor data, removing outliers, and estimating volume to 5.22% mean deviation against the gravimetric reference.",
+        "Applied a NetworkX knowledge graph with nine deterministic verification rules before LLM reasoning, delivering grounded analytics over plate, well, measurement, and dispenser facts.",
+      ],
+      stack: ["Python", "NumPy", "Open3D", "laspy", "NetworkX", "FastAPI", "Groq"],
+      href: SPATIAL_AI_URL,
     },
   ];
 
@@ -473,6 +525,16 @@ function Projects() {
                   GitHub repo
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
+                {p.secondaryHref && (
+                  <a
+                    href={p.secondaryHref}
+                    {...external(p.secondaryHref)}
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground story-link"
+                  >
+                    {p.secondaryLabel}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
               </div>
               <div className="md:col-span-8">
                 <p className="text-xl md:text-2xl font-display text-gold-soft">{p.tagline}</p>
@@ -558,7 +620,7 @@ function Certifications() {
   const items = [
     {
       title: "LeetCode — Top 15% Biweekly",
-      desc: "300+ submissions · 50-day & 100-day streak badges",
+      desc: "400+ submissions · Top 15% in Biweekly Contests · 50-day & 100-day streak badges",
       href: "https://leetcode.com/u/Umair-Lari/",
     },
     {
@@ -573,8 +635,13 @@ function Certifications() {
     },
     {
       title: "Cybersecurity Foundation — Coursera",
-      desc: "8-course micro-degree program for cybersecurity tinkering, Apr 2024",
-      href: "https://www.coursera.org/account/accomplishments/professional-cert/HQKJ5229NCUV?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof",
+      desc: "Micro-degree foundation in cybersecurity, Apr 2024",
+      href: "https://coursera.org/share/53311b60c76c89aeb783fdd2d5e21483",
+    },
+    {
+      title: "Research & project archive",
+      desc: "Supporting research materials and project documentation",
+      href: RESEARCH_FOLDER_URL,
     },
   ];
 
