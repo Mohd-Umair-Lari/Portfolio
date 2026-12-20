@@ -46,13 +46,10 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV_LINKS = [
-  ["About", "about"],
-  ["Skills", "skills"],
-  ["Work", "experience"],
   ["Projects", "projects"],
-  ["Research", "publications"],
-  ["Credentials", "certs"],
   ["Contact", "contact"],
+  ["Research", "publications"],
+  ["About", "about"],
 ] as const;
 
 const external = (href: string) =>
@@ -506,13 +503,13 @@ function Projects() {
 
   return (
     <Section id="projects" eyebrow="04 — Selected work" title="Projects.">
-      <div className="space-y-8">
+      <div className="project-grid">
         {projects.map((p, idx) => (
           <Reveal key={p.title} index={idx}>
-            <article className="group surface surface-interactive grid md:grid-cols-12 gap-8 p-8 md:p-10">
-              <div className="md:col-span-4">
+            <article className="group project-card surface surface-interactive flex h-full flex-col p-7 md:p-8">
+              <div>
                 <p className="font-mono text-xs text-gold">{p.n} / PROJECT</p>
-                <h3 className="font-display text-4xl md:text-5xl font-semibold mt-3 leading-none">
+                <h3 className="font-display text-3xl md:text-4xl font-semibold mt-5 leading-tight">
                   {p.title}
                 </h3>
                 <a
@@ -534,14 +531,14 @@ function Projects() {
                   </a>
                 )}
               </div>
-              <div className="md:col-span-8">
-                <p className="text-xl md:text-2xl font-display text-gold-soft">{p.tagline}</p>
-                <div className="mt-5 space-y-4 text-muted-foreground leading-relaxed">
+              <div className="mt-8 flex flex-1 flex-col">
+                <p className="text-lg md:text-xl font-display text-gold-soft">{p.tagline}</p>
+                <div className="mt-5 space-y-4 text-sm text-muted-foreground leading-relaxed">
                   {p.body.map((para) => (
                     <p key={para}>{para}</p>
                   ))}
                 </div>
-                <div className="mt-6 flex flex-wrap gap-2">
+                <div className="mt-auto pt-8 flex flex-wrap gap-2">
                   {p.stack.map((s) => (
                     <span key={s} className="chip">
                       {s}

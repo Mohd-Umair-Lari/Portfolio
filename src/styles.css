@@ -328,6 +328,38 @@ body {
   font-weight: 700;
 }
 
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  min-height: 25rem;
+  border: 1px solid oklch(0.16 0.01 260 / 14%);
+  background: oklch(0.985 0 0);
+}
+
+.project-card:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    min-height: 0;
+  }
+}
+
 header.fixed {
   background: oklch(1 0 0 / 88%);
   border-bottom-color: oklch(0.16 0.01 260 / 10%);
