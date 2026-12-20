@@ -16,8 +16,6 @@ const OFFERBRIDGES_URL = "https://github.com/Mohd-Umair-Lari/Offer-Bridge";
 const OFFERBRIDGES_LIVE_URL = "https://offer-bridge.vercel.app/";
 const VAPT_URL = "https://github.com/Mohd-Umair-Lari/VAPT-MCP.git";
 const SPATIAL_AI_URL = "https://github.com/Mohd-Umair-Lari/Aventix_soln";
-const RESEARCH_FOLDER_URL =
-  "https://drive.google.com/drive/folders/1_MQZPCji5dUS_6XLYQ2ngoMO1x1JmmLn?usp=sharing";
 const SCHOLAR_URL =
   "https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=zTbVLvcAAAAJ";
 const EMAIL = "umairlari0786@gmail.com";
@@ -637,11 +635,6 @@ function Certifications() {
       title: "Cybersecurity Foundation — Coursera",
       desc: "Micro-degree foundation in cybersecurity, Apr 2024",
       href: "https://coursera.org/share/53311b60c76c89aeb783fdd2d5e21483",
-    },
-    {
-      title: "Research & project archive",
-      desc: "Supporting research materials and project documentation",
-      href: RESEARCH_FOLDER_URL,
     },
   ];
 

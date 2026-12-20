@@ -19,7 +19,7 @@ export function HeroBlock() {
   return (
     <section
       id="top"
-      className="hero-screen relative flex w-full items-center justify-center overflow-hidden"
+      className="hero-screen relative flex w-full items-center overflow-hidden"
     >
       <div className="absolute inset-0 bg-line-grid" aria-hidden />
 
@@ -27,10 +27,10 @@ export function HeroBlock() {
         variants={staggerContainer(0.15)}
         initial={reduce ? false : "hidden"}
         animate="show"
-        className="relative z-10 mx-auto w-full max-w-4xl px-6 text-center"
+        className="relative z-10 mx-auto w-full max-w-6xl px-6 text-left"
       >
         <motion.div variants={fadeUp} className="mb-8 inline-block">
-          <Avatar className="mx-auto h-28 w-28 md:h-32 md:w-32 border-4 border-gold/30 shadow-glow ring-4 ring-gold/15">
+          <Avatar className="h-24 w-24 md:h-28 md:w-28 border-4 border-gold/30 shadow-glow ring-4 ring-gold/15">
             <AvatarImage
               src="/profile.jpg"
               alt="Mohd Umair Lari"
@@ -42,30 +42,30 @@ export function HeroBlock() {
           </Avatar>
         </motion.div>
 
-        <motion.p variants={fadeUp} className="eyebrow mb-4">
-          B.Tech CSE (AI & ML)
+        <motion.p variants={fadeUp} className="eyebrow mb-5">
+          AI/ML Engineer · Researcher · Builder
         </motion.p>
 
         <motion.h1
           variants={fadeUp}
-          className="mb-3 text-5xl font-bold tracking-tight text-foreground md:text-7xl font-display"
+          className="mb-3 max-w-4xl text-6xl font-bold tracking-[-0.06em] text-foreground md:text-8xl font-display"
         >
           Mohd Umair Lari
         </motion.h1>
 
-        <motion.p variants={fadeUp} className="mb-6 text-xl font-medium text-gold md:text-2xl">
-          AI/ML Engineer & Researcher
+        <motion.p variants={fadeUp} className="mb-6 text-2xl font-medium text-gold md:text-4xl">
+          Building intelligent digital products.
         </motion.p>
 
         <motion.p
           variants={fadeUp}
-          className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
+          className="mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
         >
           Engineering intelligent, cloud-native systems — from RAG pipelines and Monte Carlo finance
           to edge-native IoT security, published with IEEE and Springer.
         </motion.p>
 
-        <motion.div variants={fadeUp} className="mb-10 flex flex-wrap justify-center gap-4">
+        <motion.div variants={fadeUp} className="mb-10 flex flex-wrap gap-4">
           <Button size="lg" variant="hero" asChild>
             <a href="mailto:umairlari0786@gmail.com">
               <Mail />
@@ -80,7 +80,7 @@ export function HeroBlock() {
           </Button>
         </motion.div>
 
-        <motion.div variants={fadeUp} className="flex justify-center gap-3">
+        <motion.div variants={fadeUp} className="flex gap-3">
           {socials.map((social) => (
             <a
               key={social.label}
